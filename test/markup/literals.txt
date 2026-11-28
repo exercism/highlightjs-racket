@@ -1,0 +1,14 @@
+#t #f #true #false #T #F
+(list true false null empty)
+'symbol 'kebab-case-symbol #'syntax-quoted
+'(1 2 (3 4) "five" #\6 sym)
+'[a b] '{c d}
+'#(1 2 3)
+#(1 2 3)
+#s(point 1 2)
+#hash(("a" . 1) ("b" . 2))
+#hasheq((a . 1))
+#hasheqv((1 . one))
+'#hash((x . 1))
+`(1 ,(+ 1 1) ,@(list 3 4) ,x)
+(hash 'north '(0 1) 'east '(1 0))

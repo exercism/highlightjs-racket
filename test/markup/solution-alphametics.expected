@@ -1,0 +1,90 @@
+<span class="hljs-meta">#lang racket</span>
+
+(<span class="hljs-name"><span class="hljs-keyword">provide</span></span> solve)
+
+(<span class="hljs-keyword">struct</span> <span class="hljs-title class_">letter-entry</span> (ch leading rank weight) <span class="hljs-attr">#:transparent</span>)
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">solve</span> puzzle)
+  (<span class="hljs-name"><span class="hljs-keyword">define</span></span> tokens (<span class="hljs-name"><span class="hljs-built_in">string-split</span></span> puzzle))
+
+  (<span class="hljs-name"><span class="hljs-keyword">define</span></span> num-columns
+    (<span class="hljs-name"><span class="hljs-keyword">let</span></span> ([words (<span class="hljs-name"><span class="hljs-built_in">filter</span></span> (<span class="hljs-keyword">λ</span> (t) (<span class="hljs-name"><span class="hljs-built_in">char-alphabetic?</span></span> (<span class="hljs-name"><span class="hljs-built_in">string-ref</span></span> t <span class="hljs-number">0</span>))) tokens)])
+      (<span class="hljs-name"><span class="hljs-built_in">apply</span></span> max (<span class="hljs-name"><span class="hljs-built_in">map</span></span> string-length words))))
+
+  <span class="hljs-comment">;; Associate each word with its sign: -1 for LHS, +1 for RHS</span>
+  (<span class="hljs-name"><span class="hljs-keyword">define</span></span> word-signs
+    (<span class="hljs-name"><span class="hljs-keyword">let</span></span> loop ([tokens tokens] [sign <span class="hljs-number">-1</span>] [result &#x27;()])
+      (<span class="hljs-name"><span class="hljs-keyword">match</span></span> tokens
+        [&#x27;() result]
+        [(<span class="hljs-name"><span class="hljs-built_in">cons</span></span> <span class="hljs-string">&quot;==&quot;</span> rest) (<span class="hljs-name">loop</span> rest <span class="hljs-number">1</span> result)]
+        [(<span class="hljs-name"><span class="hljs-built_in">cons</span></span> <span class="hljs-string">&quot;+&quot;</span> rest) (<span class="hljs-name">loop</span> rest sign result)]
+        [(<span class="hljs-name"><span class="hljs-built_in">cons</span></span> word rest) (<span class="hljs-name">loop</span> rest sign (<span class="hljs-name"><span class="hljs-built_in">cons</span></span> (<span class="hljs-name"><span class="hljs-built_in">cons</span></span> word sign) result))])))
+
+  (<span class="hljs-name"><span class="hljs-keyword">define</span></span> unique-letters
+    (<span class="hljs-name"><span class="hljs-built_in">remove-duplicates</span></span> (<span class="hljs-name"><span class="hljs-built_in">filter</span></span> char-alphabetic? (<span class="hljs-name"><span class="hljs-built_in">string-&gt;list</span></span> puzzle))))
+
+  (<span class="hljs-name"><span class="hljs-keyword">define</span></span> letter-info
+    (<span class="hljs-name"><span class="hljs-built_in">sort</span></span>
+     (<span class="hljs-name"><span class="hljs-keyword">for/list</span></span> ([ch (<span class="hljs-name"><span class="hljs-built_in">in-list</span></span> unique-letters)])
+       (<span class="hljs-name"><span class="hljs-keyword">define</span></span> leading <span class="hljs-number">0</span>)
+
+       (<span class="hljs-name"><span class="hljs-keyword">define</span></span> weight (<span class="hljs-name"><span class="hljs-built_in">make-vector</span></span> num-columns <span class="hljs-number">0</span>))
+       (<span class="hljs-name"><span class="hljs-keyword">for</span></span> ([ws (<span class="hljs-name"><span class="hljs-built_in">in-list</span></span> word-signs)])
+         (<span class="hljs-name"><span class="hljs-keyword">define</span></span> word (<span class="hljs-name"><span class="hljs-built_in">car</span></span> ws))
+         (<span class="hljs-name"><span class="hljs-keyword">define</span></span> sign (<span class="hljs-name"><span class="hljs-built_in">cdr</span></span> ws))
+         (<span class="hljs-name"><span class="hljs-keyword">define</span></span> len (<span class="hljs-name"><span class="hljs-built_in">string-length</span></span> word))
+         (<span class="hljs-name"><span class="hljs-keyword">when</span></span> (<span class="hljs-name"><span class="hljs-keyword">and</span></span> (<span class="hljs-name"><span class="hljs-built_in">&gt;</span></span> len <span class="hljs-number">1</span>) (<span class="hljs-name"><span class="hljs-built_in">char=?</span></span> (<span class="hljs-name"><span class="hljs-built_in">string-ref</span></span> word <span class="hljs-number">0</span>) ch))
+           (<span class="hljs-name"><span class="hljs-keyword">set!</span></span> leading <span class="hljs-number">1</span>))
+         (<span class="hljs-name"><span class="hljs-keyword">for</span></span> ([col (<span class="hljs-name"><span class="hljs-built_in">in-range</span></span> len)])
+           (<span class="hljs-name"><span class="hljs-keyword">when</span></span> (<span class="hljs-name"><span class="hljs-built_in">char=?</span></span> (<span class="hljs-name"><span class="hljs-built_in">string-ref</span></span> word (<span class="hljs-name"><span class="hljs-built_in">-</span></span> len <span class="hljs-number">1</span> col)) ch)
+             (<span class="hljs-name"><span class="hljs-built_in">vector-set!</span></span> weight col (<span class="hljs-name"><span class="hljs-built_in">+</span></span> (<span class="hljs-name"><span class="hljs-built_in">vector-ref</span></span> weight col) sign)))))
+
+       (<span class="hljs-name"><span class="hljs-keyword">define</span></span> rank
+         (<span class="hljs-name"><span class="hljs-keyword">or</span></span> (<span class="hljs-name"><span class="hljs-keyword">for/first</span></span> ([col (<span class="hljs-name"><span class="hljs-built_in">in-range</span></span> num-columns)]
+                         <span class="hljs-attr">#:when</span> (<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name"><span class="hljs-built_in">zero?</span></span> (<span class="hljs-name"><span class="hljs-built_in">vector-ref</span></span> weight col))))
+               col)
+             (<span class="hljs-name"><span class="hljs-built_in">-</span></span> num-columns <span class="hljs-number">1</span>)))
+
+       (<span class="hljs-name">letter-entry</span> ch leading rank weight))
+     &lt; <span class="hljs-attr">#:key</span> letter-entry-rank))
+
+  <span class="hljs-comment">;; Compute weighted column sum from current mapping</span>
+  (<span class="hljs-keyword">define</span> (<span class="hljs-title function_">column-sum</span> col mapping)
+    (<span class="hljs-name"><span class="hljs-keyword">for/sum</span></span> ([entry (<span class="hljs-name"><span class="hljs-built_in">in-list</span></span> letter-info)])
+      (<span class="hljs-name"><span class="hljs-built_in">*</span></span> (<span class="hljs-name"><span class="hljs-built_in">vector-ref</span></span> (<span class="hljs-name">letter-entry-weight</span> entry) col)
+         (<span class="hljs-name"><span class="hljs-built_in">hash-ref</span></span> mapping (<span class="hljs-name">letter-entry-ch</span> entry) <span class="hljs-number">0</span>))))
+
+  (<span class="hljs-keyword">define</span> (<span class="hljs-title function_">check-column</span> remaining col claimed carry mapping)
+    (<span class="hljs-name"><span class="hljs-keyword">define</span></span> col-sum (<span class="hljs-name"><span class="hljs-built_in">+</span></span> carry (<span class="hljs-name">column-sum</span> col mapping)))
+    (<span class="hljs-name"><span class="hljs-keyword">cond</span></span>
+      [(<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name"><span class="hljs-built_in">zero?</span></span> (<span class="hljs-name"><span class="hljs-built_in">modulo</span></span> col-sum <span class="hljs-number">10</span>))) <span class="hljs-literal">#f</span>]
+      [(<span class="hljs-name"><span class="hljs-built_in">&lt;</span></span> (<span class="hljs-name"><span class="hljs-built_in">+</span></span> col <span class="hljs-number">1</span>) num-columns)
+       (<span class="hljs-name">assign-letters</span> remaining
+                       (<span class="hljs-name"><span class="hljs-built_in">+</span></span> col <span class="hljs-number">1</span>)
+                       claimed
+                       (<span class="hljs-name"><span class="hljs-built_in">quotient</span></span> col-sum <span class="hljs-number">10</span>)
+                       mapping)]
+      [(<span class="hljs-name"><span class="hljs-built_in">zero?</span></span> col-sum) mapping]
+      [<span class="hljs-keyword">else</span> <span class="hljs-literal">#f</span>]))
+
+  (<span class="hljs-keyword">define</span> (<span class="hljs-title function_">assign-letters</span> remaining col claimed carry mapping)
+    (<span class="hljs-name"><span class="hljs-keyword">match</span></span> remaining
+      [&#x27;() (<span class="hljs-name">check-column</span> remaining col claimed carry mapping)]
+      [(<span class="hljs-name"><span class="hljs-built_in">cons</span></span> entry rest)
+       <span class="hljs-attr">#:when</span> (<span class="hljs-name"><span class="hljs-built_in">&gt;</span></span> (<span class="hljs-name">letter-entry-rank</span> entry) col)
+       (<span class="hljs-name">check-column</span> remaining col claimed carry mapping)]
+      [(<span class="hljs-name"><span class="hljs-built_in">cons</span></span> entry rest)
+       (<span class="hljs-name"><span class="hljs-keyword">for/or</span></span> ([digit (<span class="hljs-name"><span class="hljs-built_in">in-range</span></span> (<span class="hljs-name">letter-entry-leading</span> entry) <span class="hljs-number">10</span>)]
+                <span class="hljs-attr">#:unless</span> (<span class="hljs-name"><span class="hljs-built_in">bitwise-bit-set?</span></span> claimed digit))
+         (<span class="hljs-name">assign-letters</span> rest
+                         col
+                         (<span class="hljs-name"><span class="hljs-built_in">bitwise-ior</span></span> claimed (<span class="hljs-name"><span class="hljs-built_in">arithmetic-shift</span></span> <span class="hljs-number">1</span> digit))
+                         carry
+                         (<span class="hljs-name"><span class="hljs-built_in">hash-set</span></span> mapping (<span class="hljs-name">letter-entry-ch</span> entry) digit)))]))
+
+  (<span class="hljs-name"><span class="hljs-keyword">define</span></span> result (<span class="hljs-name">assign-letters</span> letter-info <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> (<span class="hljs-name"><span class="hljs-built_in">hash</span></span>)))
+
+  (<span class="hljs-name"><span class="hljs-keyword">if</span></span> result
+      (<span class="hljs-name"><span class="hljs-keyword">for/list</span></span> ([ch (<span class="hljs-name"><span class="hljs-built_in">in-list</span></span> unique-letters)])
+        (<span class="hljs-name"><span class="hljs-built_in">cons</span></span> (<span class="hljs-name"><span class="hljs-built_in">string</span></span> ch) (<span class="hljs-name"><span class="hljs-built_in">hash-ref</span></span> result ch)))
+      &#x27;()))

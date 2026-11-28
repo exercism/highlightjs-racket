@@ -1,0 +1,10 @@
+; A line comment
+;; A comment on its own line
+(define x 1) ; A comment after code
+#| A block comment
+   #| that nests |#
+   over several lines |#
+#;(display "commented out (with parens)")
+#; [a b]
+#;ignored
+(+ 1 #;2 3)

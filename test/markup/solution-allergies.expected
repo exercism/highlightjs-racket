@@ -1,0 +1,28 @@
+<span class="hljs-meta">#lang racket</span>
+
+(<span class="hljs-name"><span class="hljs-keyword">provide</span></span> allergic-to? list-allergies)
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> allergies
+  <span class="hljs-literal">#hash</span>((<span class="hljs-string">&quot;eggs&quot;</span>         . <span class="hljs-number">1</span>)
+        (<span class="hljs-string">&quot;peanuts&quot;</span>      . <span class="hljs-number">2</span>)
+        (<span class="hljs-string">&quot;shellfish&quot;</span>    . <span class="hljs-number">4</span>)
+        (<span class="hljs-string">&quot;strawberries&quot;</span> . <span class="hljs-number">8</span>)
+        (<span class="hljs-string">&quot;tomatoes&quot;</span>     . <span class="hljs-number">16</span>)
+        (<span class="hljs-string">&quot;chocolate&quot;</span>    . <span class="hljs-number">32</span>)
+        (<span class="hljs-string">&quot;pollen&quot;</span>       . <span class="hljs-number">64</span>)
+        (<span class="hljs-string">&quot;cats&quot;</span>         . <span class="hljs-number">128</span>)))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> codes
+  (<span class="hljs-name"><span class="hljs-keyword">for/hash</span></span> ([(<span class="hljs-name">k</span> v) (<span class="hljs-name"><span class="hljs-built_in">in-hash</span></span> allergies)])
+    (<span class="hljs-name"><span class="hljs-built_in">values</span></span> v k)))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">has-bit?</span> n m)
+  (<span class="hljs-name"><span class="hljs-built_in">&gt;</span></span> (<span class="hljs-name"><span class="hljs-built_in">bitwise-and</span></span> n m) <span class="hljs-number">0</span>))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">allergic-to?</span> name code)
+  (<span class="hljs-name">has-bit?</span> (<span class="hljs-name"><span class="hljs-built_in">hash-ref</span></span> allergies name <span class="hljs-number">0</span>) code))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">list-allergies</span> n)
+  (<span class="hljs-name"><span class="hljs-keyword">for/list</span></span> ([(<span class="hljs-name">code</span> name) (<span class="hljs-name"><span class="hljs-built_in">in-hash</span></span> codes)]
+             <span class="hljs-attr">#:when</span> (<span class="hljs-name">has-bit?</span> code n))
+    name))

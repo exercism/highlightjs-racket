@@ -1,0 +1,14 @@
+<span class="hljs-literal">#t</span> <span class="hljs-literal">#f</span> <span class="hljs-literal">#true</span> <span class="hljs-literal">#false</span> <span class="hljs-literal">#T</span> <span class="hljs-literal">#F</span>
+(<span class="hljs-name"><span class="hljs-built_in">list</span></span> <span class="hljs-literal">true</span> <span class="hljs-literal">false</span> <span class="hljs-literal">null</span> <span class="hljs-literal">empty</span>)
+<span class="hljs-symbol">&#x27;symbol</span> <span class="hljs-symbol">&#x27;kebab-case-symbol</span> <span class="hljs-symbol">#&#x27;syntax-quoted</span>
+&#x27;(<span class="hljs-number">1</span> <span class="hljs-number">2</span> (<span class="hljs-number">3</span> <span class="hljs-number">4</span>) <span class="hljs-string">&quot;five&quot;</span> <span class="hljs-string">#\6</span> sym)
+&#x27;[a b] &#x27;{c d}
+&#x27;#(<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>)
+#(<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>)
+#s(point <span class="hljs-number">1</span> <span class="hljs-number">2</span>)
+<span class="hljs-literal">#hash</span>((<span class="hljs-string">&quot;a&quot;</span> . <span class="hljs-number">1</span>) (<span class="hljs-string">&quot;b&quot;</span> . <span class="hljs-number">2</span>))
+<span class="hljs-literal">#hasheq</span>((a . <span class="hljs-number">1</span>))
+<span class="hljs-literal">#hasheqv</span>((<span class="hljs-number">1</span> . one))
+&#x27;<span class="hljs-literal">#hash</span>((x . <span class="hljs-number">1</span>))
+`(<span class="hljs-number">1</span> ,(<span class="hljs-name"><span class="hljs-built_in">+</span></span> <span class="hljs-number">1</span> <span class="hljs-number">1</span>) ,@(<span class="hljs-name"><span class="hljs-built_in">list</span></span> <span class="hljs-number">3</span> <span class="hljs-number">4</span>) ,x)
+(<span class="hljs-name"><span class="hljs-built_in">hash</span></span> <span class="hljs-symbol">&#x27;north</span> &#x27;(<span class="hljs-number">0</span> <span class="hljs-number">1</span>) <span class="hljs-symbol">&#x27;east</span> &#x27;(<span class="hljs-number">1</span> <span class="hljs-number">0</span>))

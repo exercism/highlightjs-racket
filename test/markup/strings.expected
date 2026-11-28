@@ -1,0 +1,11 @@
+<span class="hljs-string">&quot;Hello, World!&quot;</span>
+<span class="hljs-string">&quot;Tab\tnewline\n quote\&quot; backslash\\&quot;</span>
+<span class="hljs-string">&quot;A string
+over two lines&quot;</span>
+<span class="hljs-string">#&quot;a byte string&quot;</span>
+<span class="hljs-regexp">#rx&quot;[A-Z]+&quot;</span>
+<span class="hljs-regexp">#px&quot;^\\d*$&quot;</span>
+<span class="hljs-regexp">#px&quot;&quot;</span>
+<span class="hljs-regexp">#rx#&quot;bytes&quot;</span>
+<span class="hljs-string">#\a</span> <span class="hljs-string">#\A</span> <span class="hljs-string">#\0</span> <span class="hljs-string">#\space</span> <span class="hljs-string">#\newline</span> <span class="hljs-string">#\tab</span> <span class="hljs-string">#\(</span> <span class="hljs-string">#\)</span> <span class="hljs-string">#\;</span> <span class="hljs-string">#\&quot;</span> <span class="hljs-string">#\λ</span> <span class="hljs-string">#\u03BB</span> <span class="hljs-string">#\nul</span>
+(<span class="hljs-name"><span class="hljs-built_in">list</span></span> <span class="hljs-string">#\a</span> <span class="hljs-string">#\b</span>)

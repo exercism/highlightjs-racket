@@ -1,0 +1,11 @@
+"Hello, World!"
+"Tab\tnewline\n quote\" backslash\\"
+"A string
+over two lines"
+#"a byte string"
+#rx"[A-Z]+"
+#px"^\\d*$"
+#px""
+#rx#"bytes"
+#\a #\A #\0 #\space #\newline #\tab #\( #\) #\; #\" #\λ #\u03BB #\nul
+(list #\a #\b)

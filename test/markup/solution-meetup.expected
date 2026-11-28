@@ -1,0 +1,45 @@
+<span class="hljs-meta">#lang racket</span>
+
+(<span class="hljs-name"><span class="hljs-keyword">require</span></span> racket/date)
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">leap-year?</span> year)
+  (<span class="hljs-name"><span class="hljs-keyword">or</span></span> (<span class="hljs-name"><span class="hljs-keyword">and</span></span> (<span class="hljs-name"><span class="hljs-built_in">zero?</span></span> (<span class="hljs-name"><span class="hljs-built_in">modulo</span></span> year <span class="hljs-number">4</span>))
+           (<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name"><span class="hljs-built_in">zero?</span></span> (<span class="hljs-name"><span class="hljs-built_in">modulo</span></span> year <span class="hljs-number">100</span>))))
+      (<span class="hljs-name"><span class="hljs-built_in">zero?</span></span> (<span class="hljs-name"><span class="hljs-built_in">modulo</span></span> year <span class="hljs-number">400</span>))))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">days-in-month</span> year month)
+  (<span class="hljs-name"><span class="hljs-keyword">case</span></span> month
+    [(<span class="hljs-number">1</span> <span class="hljs-number">3</span> <span class="hljs-number">5</span> <span class="hljs-number">7</span> <span class="hljs-number">8</span> <span class="hljs-number">10</span> <span class="hljs-number">12</span>) <span class="hljs-number">31</span>]
+    [(<span class="hljs-number">4</span> <span class="hljs-number">6</span> <span class="hljs-number">9</span> <span class="hljs-number">11</span>) <span class="hljs-number">30</span>]
+    [(<span class="hljs-number">2</span>) (<span class="hljs-name"><span class="hljs-keyword">if</span></span> (<span class="hljs-name">leap-year?</span> year) <span class="hljs-number">29</span> <span class="hljs-number">28</span>)]))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">make-date</span> year month day)
+  (<span class="hljs-name"><span class="hljs-built_in">seconds-&gt;date</span></span> (<span class="hljs-name"><span class="hljs-built_in">find-seconds</span></span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> day month year <span class="hljs-literal">#f</span>) <span class="hljs-literal">#f</span>))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">meetup-day</span> year month weekday week)
+  (<span class="hljs-name"><span class="hljs-keyword">let</span></span> ([first-of-week
+          (<span class="hljs-name"><span class="hljs-keyword">case</span></span> week
+            [(<span class="hljs-name"><span class="hljs-built_in">first</span></span>) <span class="hljs-number">1</span>]
+            [(<span class="hljs-name"><span class="hljs-built_in">second</span></span>) <span class="hljs-number">8</span>]
+            [(<span class="hljs-name">teenth</span>) <span class="hljs-number">13</span>]
+            [(<span class="hljs-name"><span class="hljs-built_in">third</span></span>) <span class="hljs-number">15</span>]
+            [(<span class="hljs-name"><span class="hljs-built_in">fourth</span></span>) <span class="hljs-number">22</span>]
+            [(<span class="hljs-name"><span class="hljs-built_in">last</span></span>) (<span class="hljs-name"><span class="hljs-built_in">-</span></span> (<span class="hljs-name">days-in-month</span> year month) <span class="hljs-number">6</span>)]
+            [<span class="hljs-keyword">else</span> (<span class="hljs-name"><span class="hljs-built_in">raise-argument-error</span></span> <span class="hljs-symbol">&#x27;meetup-day</span> <span class="hljs-string">&quot;week&quot;</span> <span class="hljs-number">3</span> year month weekday week)])]
+        [weekday
+          (<span class="hljs-name"><span class="hljs-keyword">case</span></span> weekday
+            [(<span class="hljs-name">Sunday</span>) <span class="hljs-number">0</span>]
+            [(<span class="hljs-name">Monday</span>) <span class="hljs-number">1</span>]
+            [(<span class="hljs-name">Tuesday</span>) <span class="hljs-number">2</span>]
+            [(<span class="hljs-name">Wednesday</span>) <span class="hljs-number">3</span>]
+            [(<span class="hljs-name">Thursday</span>) <span class="hljs-number">4</span>]
+            [(<span class="hljs-name">Friday</span>) <span class="hljs-number">5</span>]
+            [(<span class="hljs-name">Saturday</span>) <span class="hljs-number">6</span>]
+            [<span class="hljs-keyword">else</span> (<span class="hljs-name"><span class="hljs-built_in">raise-argument-error</span></span> <span class="hljs-symbol">&#x27;meetup-day</span> <span class="hljs-string">&quot;weekday&quot;</span> <span class="hljs-number">3</span> year month weekday week)])])
+    (<span class="hljs-name">make-date</span> year month
+               (<span class="hljs-name"><span class="hljs-built_in">+</span></span> first-of-week
+                    (<span class="hljs-name"><span class="hljs-built_in">modulo</span></span>
+                      (<span class="hljs-name"><span class="hljs-built_in">-</span></span> weekday
+                       (<span class="hljs-name">date-week-day</span> (<span class="hljs-name">make-date</span> year month first-of-week))) <span class="hljs-number">7</span>)))))
+
+(<span class="hljs-name"><span class="hljs-keyword">provide</span></span> meetup-day)

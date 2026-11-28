@@ -1,0 +1,64 @@
+<span class="hljs-meta">#lang racket/base</span>
+
+(<span class="hljs-name"><span class="hljs-keyword">require</span></span> racket/list
+         (<span class="hljs-name"><span class="hljs-keyword">only-in</span></span> racket/string string-join))
+(<span class="hljs-name"><span class="hljs-keyword">provide</span></span> (<span class="hljs-name"><span class="hljs-keyword">contract-out</span></span> [area (<span class="hljs-name"><span class="hljs-built_in">-&gt;</span></span> shape? number?)])
+         (<span class="hljs-name"><span class="hljs-keyword">struct-out</span></span> point))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> pi-ish <span class="hljs-number">3.14</span>)
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">square</span> x) (<span class="hljs-name"><span class="hljs-built_in">*</span></span> x x))
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">greet</span> name <span class="hljs-attr">#:greeting</span> [greeting <span class="hljs-string">&quot;Hello&quot;</span>])
+  (<span class="hljs-name"><span class="hljs-built_in">string-append</span></span> greeting <span class="hljs-string">&quot;, &quot;</span> name))
+(<span class="hljs-keyword">define/contract</span> (<span class="hljs-title function_">safe-div</span> a b)
+  (<span class="hljs-name"><span class="hljs-built_in">-&gt;</span></span> number? (<span class="hljs-name"><span class="hljs-built_in">and/c</span></span> number? (<span class="hljs-name"><span class="hljs-built_in">not/c</span></span> zero?)) number?)
+  (<span class="hljs-name"><span class="hljs-built_in">/</span></span> a b))
+(<span class="hljs-keyword">define-syntax-rule</span> (<span class="hljs-title function_">swap!</span> a b)
+  (<span class="hljs-name"><span class="hljs-keyword">let</span></span> ([tmp a]) (<span class="hljs-name"><span class="hljs-keyword">set!</span></span> a b) (<span class="hljs-name"><span class="hljs-keyword">set!</span></span> b tmp)))
+(<span class="hljs-name"><span class="hljs-keyword">define-values</span></span> (<span class="hljs-name">q</span> r) (<span class="hljs-name"><span class="hljs-built_in">quotient/remainder</span></span> <span class="hljs-number">7</span> <span class="hljs-number">2</span>))
+
+(<span class="hljs-keyword">struct</span> <span class="hljs-title class_">point</span> (x y) <span class="hljs-attr">#:transparent</span>)
+(<span class="hljs-keyword">struct</span> <span class="hljs-title class_">point3d</span> point (z) <span class="hljs-attr">#:mutable</span>)
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> add (<span class="hljs-keyword">lambda</span> (a b) (<span class="hljs-name"><span class="hljs-built_in">+</span></span> a b)))
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> inc (<span class="hljs-keyword">λ</span> (n) (<span class="hljs-name"><span class="hljs-built_in">add1</span></span> n)))
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> variadic (<span class="hljs-name"><span class="hljs-keyword">lambda</span></span> args (<span class="hljs-name"><span class="hljs-built_in">length</span></span> args)))
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> pick
+  (<span class="hljs-name"><span class="hljs-keyword">case-lambda</span></span>
+    [(<span class="hljs-name">a</span>) a]
+    [(<span class="hljs-name">a</span> b) b]))
+
+(<span class="hljs-name"><span class="hljs-keyword">let</span></span> loop ([i <span class="hljs-number">0</span>] [acc &#x27;()])
+  (<span class="hljs-name"><span class="hljs-keyword">if</span></span> (<span class="hljs-name"><span class="hljs-built_in">&lt;</span></span> i <span class="hljs-number">10</span>)
+      (<span class="hljs-name">loop</span> (<span class="hljs-name"><span class="hljs-built_in">add1</span></span> i) (<span class="hljs-name"><span class="hljs-built_in">cons</span></span> i acc))
+      (<span class="hljs-name"><span class="hljs-built_in">reverse</span></span> acc)))
+
+(<span class="hljs-name"><span class="hljs-keyword">let*</span></span> ([a <span class="hljs-number">1</span>] [b (<span class="hljs-name"><span class="hljs-built_in">+</span></span> a <span class="hljs-number">1</span>)])
+  (<span class="hljs-name"><span class="hljs-keyword">cond</span></span>
+    [(<span class="hljs-name"><span class="hljs-built_in">&gt;</span></span> a b) <span class="hljs-symbol">&#x27;bigger</span>]
+    [(<span class="hljs-name"><span class="hljs-built_in">=</span></span> a b) =&gt; values]
+    [<span class="hljs-keyword">else</span> <span class="hljs-symbol">&#x27;smaller</span>]))
+
+(<span class="hljs-name"><span class="hljs-keyword">for/list</span></span> ([i (<span class="hljs-name"><span class="hljs-built_in">in-range</span></span> <span class="hljs-number">10</span>)] <span class="hljs-attr">#:when</span> (<span class="hljs-name"><span class="hljs-built_in">even?</span></span> i)) (<span class="hljs-name"><span class="hljs-built_in">*</span></span> i i))
+(<span class="hljs-name"><span class="hljs-keyword">for*/fold</span></span> ([sum <span class="hljs-number">0</span>]) ([i &#x27;(<span class="hljs-number">1</span> <span class="hljs-number">2</span>)] [j &#x27;(<span class="hljs-number">3</span> <span class="hljs-number">4</span>)]) (<span class="hljs-name"><span class="hljs-built_in">+</span></span> sum i j))
+(<span class="hljs-name"><span class="hljs-keyword">for/hash</span></span> ([(<span class="hljs-name">k</span> v) (<span class="hljs-name"><span class="hljs-built_in">in-hash</span></span> h)]) (<span class="hljs-name"><span class="hljs-built_in">values</span></span> v k))
+(<span class="hljs-name"><span class="hljs-keyword">for/sum</span></span> ([x (<span class="hljs-name"><span class="hljs-built_in">in-list</span></span> xs)]) x)
+
+(<span class="hljs-name"><span class="hljs-keyword">match</span></span> lst
+  [&#x27;() <span class="hljs-number">0</span>]
+  [(<span class="hljs-name"><span class="hljs-built_in">list</span></span> x) x]
+  [(<span class="hljs-name"><span class="hljs-built_in">cons</span></span> x rest) <span class="hljs-attr">#:when</span> (<span class="hljs-name"><span class="hljs-built_in">positive?</span></span> x) (<span class="hljs-name"><span class="hljs-built_in">+</span></span> x (<span class="hljs-name">sum</span> rest))]
+  [_ (<span class="hljs-name"><span class="hljs-built_in">error</span></span> <span class="hljs-symbol">&#x27;sum</span> <span class="hljs-string">&quot;bad input: ~a&quot;</span> lst)])
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> account%
+  (<span class="hljs-name"><span class="hljs-keyword">class</span></span> object%
+    (<span class="hljs-name"><span class="hljs-keyword">init-field</span></span> [balance <span class="hljs-number">0</span>])
+    (<span class="hljs-name"><span class="hljs-keyword">super-new</span></span>)
+    (<span class="hljs-keyword">define/public</span> (<span class="hljs-title function_">deposit</span> amount)
+      (<span class="hljs-name"><span class="hljs-keyword">set!</span></span> balance (<span class="hljs-name"><span class="hljs-built_in">+</span></span> balance amount)))))
+
+(<span class="hljs-name"><span class="hljs-keyword">with-handlers</span></span> ([<span class="hljs-built_in">exn:fail?</span> (<span class="hljs-keyword">λ</span> (e) (<span class="hljs-name"><span class="hljs-built_in">displayln</span></span> (<span class="hljs-name"><span class="hljs-built_in">exn-message</span></span> e)))])
+  (<span class="hljs-name"><span class="hljs-built_in">raise-argument-error</span></span> <span class="hljs-symbol">&#x27;f</span> <span class="hljs-string">&quot;number?&quot;</span> <span class="hljs-string">&quot;x&quot;</span>))
+
+(<span class="hljs-name"><span class="hljs-keyword">module+</span></span> test
+  (<span class="hljs-name"><span class="hljs-keyword">require</span></span> rackunit)
+  (<span class="hljs-name">check-equal?</span> (<span class="hljs-name">square</span> <span class="hljs-number">3</span>) <span class="hljs-number">9</span>))

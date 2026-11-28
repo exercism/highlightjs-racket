@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Racket playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-racket">#lang racket/base
+
+(require racket/list
+         (only-in racket/string string-join))
+(provide (contract-out [area (-&gt; shape? number?)])
+         (struct-out point))
+
+(define pi-ish 3.14)
+(define (square x) (* x x))
+(define (greet name #:greeting [greeting "Hello"])
+  (string-append greeting ", " name))
+(define/contract (safe-div a b)
+  (-&gt; number? (and/c number? (not/c zero?)) number?)
+  (/ a b))
+(define-syntax-rule (swap! a b)
+  (let ([tmp a]) (set! a b) (set! b tmp)))
+(define-values (q r) (quotient/remainder 7 2))
+
+(struct point (x y) #:transparent)
+(struct point3d point (z) #:mutable)
+
+(define add (lambda (a b) (+ a b)))
+(define inc (λ (n) (add1 n)))
+(define variadic (lambda args (length args)))
+(define pick
+  (case-lambda
+    [(a) a]
+    [(a b) b]))
+
+(let loop ([i 0] [acc '()])
+  (if (&lt; i 10)
+      (loop (add1 i) (cons i acc))
+      (reverse acc)))
+
+(let* ([a 1] [b (+ a 1)])
+  (cond
+    [(&gt; a b) 'bigger]
+    [(= a b) =&gt; values]
+    [else 'smaller]))
+
+(for/list ([i (in-range 10)] #:when (even? i)) (* i i))
+(for*/fold ([sum 0]) ([i '(1 2)] [j '(3 4)]) (+ sum i j))
+(for/hash ([(k v) (in-hash h)]) (values v k))
+(for/sum ([x (in-list xs)]) x)
+
+(match lst
+  ['() 0]
+  [(list x) x]
+  [(cons x rest) #:when (positive? x) (+ x (sum rest))]
+  [_ (error 'sum "bad input: ~a" lst)])
+
+(define account%
+  (class object%
+    (init-field [balance 0])
+    (super-new)
+    (define/public (deposit amount)
+      (set! balance (+ balance amount)))))
+
+(with-handlers ([exn:fail? (λ (e) (displayln (exn-message e)))])
+  (raise-argument-error 'f "number?" "x"))
+
+(module+ test
+  (require rackunit)
+  (check-equal? (square 3) 9))
+
+#t #f #true #false #T #F
+(list true false null empty)
+'symbol 'kebab-case-symbol #'syntax-quoted
+'(1 2 (3 4) "five" #\6 sym)
+'[a b] '{c d}
+'#(1 2 3)
+#(1 2 3)
+#s(point 1 2)
+#hash(("a" . 1) ("b" . 2))
+#hasheq((a . 1))
+#hasheqv((1 . one))
+'#hash((x . 1))
+`(1 ,(+ 1 1) ,@(list 3 4) ,x)
+(hash 'north '(0 1) 'east '(1 0))
+
+"Hello, World!"
+"Tab\tnewline\n quote\" backslash\\"
+"A string
+over two lines"
+#"a byte string"
+#rx"[A-Z]+"
+#px"^\\d*$"
+#px""
+#rx#"bytes"
+#\a #\A #\0 #\space #\newline #\tab #\( #\) #\; #\" #\λ #\u03BB #\nul
+(list #\a #\b)
+
+; A line comment
+;; A comment on its own line
+(define x 1) ; A comment after code
+#| A block comment
+   #| that nests |#
+   over several lines |#
+#;(display "commented out (with parens)")
+#; [a b]
+#;ignored
+(+ 1 #;2 3)
+</code></pre>
+    <script type="module">
+      import hljsDefineRacket from "./src/racket.ts";
+      hljs.registerLanguage("racket", hljsDefineRacket);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

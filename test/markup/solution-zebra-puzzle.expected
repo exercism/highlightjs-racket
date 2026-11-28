@@ -1,0 +1,119 @@
+<span class="hljs-meta">#lang racket</span>
+
+(<span class="hljs-name"><span class="hljs-keyword">provide</span></span> owns-zebra drinks-water)
+
+(<span class="hljs-keyword">struct</span> <span class="hljs-title class_">house</span> (number color owner pet drink smokes) <span class="hljs-attr">#:transparent</span>)
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> all-houses
+  (<span class="hljs-name"><span class="hljs-keyword">for*/list</span></span> ([n &#x27;(<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span> <span class="hljs-number">4</span> <span class="hljs-number">5</span>)]
+              [c &#x27;(red green ivory yellow blue)]
+              [o &#x27;(Englishman Spaniard Ukrainian
+		   Norwegian Japanese)]
+              [p &#x27;(dog snails fox horse zebra)]
+              [d &#x27;(coffee tea milk orange-juice water)]
+              [s &#x27;(Old-Gold Kools Chesterfields
+		    Lucky-Strike Parliaments)])
+      (<span class="hljs-name">house</span> n c o p d s)))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> house-constraints
+  (<span class="hljs-name"><span class="hljs-built_in">list</span></span> 
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-owner</span> h) <span class="hljs-symbol">&#x27;Englishman</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h) <span class="hljs-symbol">&#x27;red</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-owner</span> h) <span class="hljs-symbol">&#x27;Spaniard</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-pet</span> h) <span class="hljs-symbol">&#x27;dog</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-drink</span> h) <span class="hljs-symbol">&#x27;coffee</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h) <span class="hljs-symbol">&#x27;green</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-owner</span> h) <span class="hljs-symbol">&#x27;Ukrainian</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-drink</span> h) <span class="hljs-symbol">&#x27;tea</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h) <span class="hljs-symbol">&#x27;Old-Gold</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-pet</span> h) <span class="hljs-symbol">&#x27;snails</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h) <span class="hljs-symbol">&#x27;Kools</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h) <span class="hljs-symbol">&#x27;yellow</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-drink</span> h) <span class="hljs-symbol">&#x27;milk</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name">house-number</span> h) <span class="hljs-number">3</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-owner</span> h) <span class="hljs-symbol">&#x27;Norwegian</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name">house-number</span> h) <span class="hljs-number">1</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h) <span class="hljs-symbol">&#x27;Lucky-Strike</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-drink</span> h) <span class="hljs-symbol">&#x27;orange-juice</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-owner</span> h) <span class="hljs-symbol">&#x27;Japanese</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h) <span class="hljs-symbol">&#x27;Parliaments</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name">house-number</span> h) <span class="hljs-number">2</span>)
+	        (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h) <span class="hljs-symbol">&#x27;blue</span>)))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">implies</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h) <span class="hljs-symbol">&#x27;green</span>)
+	            (<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name">house-number</span> h) <span class="hljs-number">1</span>))))
+    (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">implies</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h) <span class="hljs-symbol">&#x27;ivory</span>)
+		    (<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name">house-number</span> h) <span class="hljs-number">5</span>))))))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">apply-constraints</span> constraints items)
+  (<span class="hljs-name"><span class="hljs-keyword">for/fold</span></span> ([it items])
+            ([constraint constraints])
+     (<span class="hljs-name"><span class="hljs-built_in">filter</span></span> constraint it)))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> feasible-houses
+  (<span class="hljs-name">apply-constraints</span> house-constraints all-houses))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">next-door?</span> h1 h2)
+  (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name"><span class="hljs-built_in">abs</span></span> (<span class="hljs-name"><span class="hljs-built_in">-</span></span> (<span class="hljs-name">house-number</span> h1) (<span class="hljs-name">house-number</span> h2))) <span class="hljs-number">1</span>))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> two-house-constraints
+  (<span class="hljs-name"><span class="hljs-built_in">list</span></span>
+     (<span class="hljs-keyword">λ</span> (h1 h2) (<span class="hljs-name"><span class="hljs-built_in">implies</span></span> (<span class="hljs-name"><span class="hljs-keyword">and</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h1) <span class="hljs-symbol">&#x27;green</span>)
+			       (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h2) <span class="hljs-symbol">&#x27;ivory</span>))
+		         (<span class="hljs-name"><span class="hljs-built_in">=</span></span> (<span class="hljs-name">house-number</span> h1)
+			    (<span class="hljs-name"><span class="hljs-built_in">add1</span></span> (<span class="hljs-name">house-number</span> h2)))))
+     (<span class="hljs-keyword">λ</span> (h1 h2) (<span class="hljs-name"><span class="hljs-built_in">implies</span></span> (<span class="hljs-name"><span class="hljs-keyword">and</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h1) <span class="hljs-symbol">&#x27;Chesterfields</span>)
+			      (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-pet</span> h2) <span class="hljs-symbol">&#x27;fox</span>))
+			 (<span class="hljs-name">next-door?</span> h1 h2)))
+     (<span class="hljs-keyword">λ</span> (h1 h2) (<span class="hljs-name"><span class="hljs-built_in">implies</span></span> (<span class="hljs-name"><span class="hljs-keyword">and</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h1) <span class="hljs-symbol">&#x27;Kools</span>)
+			      (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-pet</span> h2) <span class="hljs-symbol">&#x27;horse</span>))
+			 (<span class="hljs-name">next-door?</span> h1 h2)))))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">check-street</span> constraint street)
+  (<span class="hljs-name"><span class="hljs-keyword">for*/and</span></span> ([h1 street]
+	     [h2 street])
+    (<span class="hljs-name">constraint</span> h1 h2)))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> street-constraints
+  (<span class="hljs-name"><span class="hljs-built_in">map</span></span> (<span class="hljs-keyword">λ</span> (c) (<span class="hljs-keyword">λ</span> (s) (<span class="hljs-name">check-street</span> c s))) two-house-constraints))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> houses-by-number
+  (<span class="hljs-name"><span class="hljs-keyword">for/list</span></span> ([n &#x27;(<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span> <span class="hljs-number">4</span> <span class="hljs-number">5</span>)])
+    (<span class="hljs-name"><span class="hljs-built_in">filter</span></span> (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">=</span></span> n (<span class="hljs-name">house-number</span> h))) feasible-houses)))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">disjoint?</span> h1 h2)
+  (<span class="hljs-name"><span class="hljs-built_in">not</span></span> (<span class="hljs-name"><span class="hljs-keyword">or</span></span> (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-color</span> h1) (<span class="hljs-name">house-color</span> h2))
+	   (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-owner</span> h1) (<span class="hljs-name">house-owner</span> h2))
+	   (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-pet</span> h1) (<span class="hljs-name">house-pet</span> h2))
+	   (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-drink</span> h1) (<span class="hljs-name">house-drink</span> h2))
+	   (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-smokes</span> h1) (<span class="hljs-name">house-smokes</span> h2)))))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">extends?</span> street h)
+  (<span class="hljs-name"><span class="hljs-built_in">andmap</span></span> (<span class="hljs-keyword">λ</span> (h1) (<span class="hljs-name">disjoint?</span> h h1)) street))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">build-streets</span> houses street)
+  (<span class="hljs-name"><span class="hljs-keyword">if</span></span> (<span class="hljs-name"><span class="hljs-built_in">null?</span></span> houses)
+    (<span class="hljs-name"><span class="hljs-built_in">list</span></span> street)
+    (<span class="hljs-name"><span class="hljs-keyword">for/fold</span></span>
+      ([streets &#x27;()])
+      ([h (<span class="hljs-name"><span class="hljs-built_in">car</span></span> houses)]
+       <span class="hljs-attr">#:when</span> (<span class="hljs-name">extends?</span> street h))
+      (<span class="hljs-name"><span class="hljs-built_in">append</span></span> streets (<span class="hljs-name">build-streets</span> (<span class="hljs-name"><span class="hljs-built_in">cdr</span></span> houses) (<span class="hljs-name"><span class="hljs-built_in">cons</span></span> h street))))))
+      
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> all-streets
+  (<span class="hljs-name">build-streets</span> houses-by-number &#x27;()))
+
+(<span class="hljs-name"><span class="hljs-keyword">define</span></span> feasible-streets
+  (<span class="hljs-name">apply-constraints</span> street-constraints all-streets))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">find-owner</span> condition)
+  (<span class="hljs-name"><span class="hljs-keyword">if</span></span> (<span class="hljs-name"><span class="hljs-built_in">=</span></span> <span class="hljs-number">1</span> (<span class="hljs-name"><span class="hljs-built_in">length</span></span> feasible-streets))
+    (<span class="hljs-name"><span class="hljs-keyword">for/first</span></span> ([h (<span class="hljs-name"><span class="hljs-built_in">car</span></span> feasible-streets)]
+		<span class="hljs-attr">#:when</span> (<span class="hljs-name">condition</span> h))
+      (<span class="hljs-name">house-owner</span> h))
+    (<span class="hljs-name"><span class="hljs-literal">null</span></span>)))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">owns-zebra</span>)
+  (<span class="hljs-name">find-owner</span> (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-pet</span> h) <span class="hljs-symbol">&#x27;zebra</span>))))
+
+(<span class="hljs-keyword">define</span> (<span class="hljs-title function_">drinks-water</span>)
+  (<span class="hljs-name">find-owner</span> (<span class="hljs-keyword">λ</span> (h) (<span class="hljs-name"><span class="hljs-built_in">eq?</span></span> (<span class="hljs-name">house-drink</span> h) <span class="hljs-symbol">&#x27;water</span>))))
